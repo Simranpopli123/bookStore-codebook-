@@ -4,7 +4,10 @@ export const FeaturedProducts=()=>{
     const[featuredProducts,setFeaturedProducts]=useState([]);
     useEffect(()=>{
         const fetchFeaturedProducts=async()=>{
-            const result =await fetch(`${process.env.REACT_APP_HOST}/featured_products`);
+            console.log('REACT_APP_HOST:', process.env.REACT_APP_HOST);
+            const apiUrl = process.env.REACT_APP_HOST || 'http://localhost:8000';
+            console.log('Final API URL:', apiUrl);
+            const result =await fetch(`${apiUrl}/featured_products`);
             const data =await result.json();
             setFeaturedProducts(data);
         }
